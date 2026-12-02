@@ -1,0 +1,42 @@
+=== Step 1 ===
+bf603aa Add file2.txt
+ec26805 Add file1.txt
+
+=== Step 2 ===
+bf603aa Add file2.txt
+ec26805 Add file1.txt
+* leading_edge bf603aa Add file2.txt
+  main         bf603aa [origin/main] Add file2.txt
+
+=== Step 3 ===
+a7a853c Update file2.txt
+bf603aa Add file2.txt
+2548253 Add file3.txt
+ec26805 Add file1.txt
+* leading_edge a7a853c [origin/leading_edge] Update file2.txt
+  main         bf603aa [origin/main] Add file2.txt
+
+=== Step 4 ===
+Prediction: Yes, it will be possible to automatically merge leading_edge into main via a fast-forward merge, because main has not received any new commits since leading_edge branched off, so there are no diverging changes or conflicts.
+
+a7a853c Update file2.txt
+bf603aa Add file2.txt
+2548253 Add file3.txt
+ec26805 Add file1.txt
+  leading_edge a7a853c [origin/leading_edge] Update file2.txt
+* main         bf603aa [origin/main] Add file2.txt
+
+Updating bf603aa..a7a853c
+Fast-forward
+ file2.txt | 1 +
+ file3.txt | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 file3.txt
+
+=== Step 5 ===
+a7a853c Update file2.txt
+2548253 Add file3.txt
+bf603aa Add file2.txt
+ec26805 Add file1.txt
+* main
+  remotes/origin/main

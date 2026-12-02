@@ -1,0 +1,77 @@
+=== Step 3 ===
+* main
+  max_request
+  weekend
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/max_request
+  remotes/origin/weekend
+
+* 88ae7f0 max reminders
+| * 04f91f0 forgot the water
+|/  
+* 4dacdec weekend stuff
+| * 62d5e4e more eggs
+|/  
+* ec47398 Initial List
+* 21c0907 Update README.md
+* ad4f408 Initial commit
+
+=== Step 4 ===
+Plan: Merge 'weekend' into 'main' first, then merge 'max_request' into 'main'.
+Prediction: Both merges should happen automatically (3-way merges) because each branch modifies or adds separate list files rather than editing the same lines of the same file.
+
+=== Step 5 ===
+*   14dc1a0 Merge branch 'max_request' into main
+|\  
+| * 88ae7f0 max reminders
+* |   8316f6a Merge branch 'weekend' into main
+|\ \  
+| * | 04f91f0 forgot the water
+| |/  
+| * 4dacdec weekend stuff
+* | 62d5e4e more eggs
+|/  
+* ec47398 Initial List
+* 21c0907 Update README.md
+* ad4f408 Initial commit
+
+=== Step 6 ===
+Predictions were correct: both 'weekend' and 'max_request' merged automatically into 'main' with no merge conflicts.
+
+=== Step 7 ===
+- Bread
+- Milk
+- Eggs (2 cartons)
+- Soya Sauce
+
+Don't forget white wine for me!
+
+- Chips
+- Beer
+- Pretzels
+- Water
+
+=== Step 8 ===
+* main
+  max_request
+  weekend
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/max_request
+  remotes/origin/weekend
+
+* 7259a55 Consolidate all items into list.txt and remove extra files
+*   14dc1a0 Merge branch 'max_request' into main
+|\  
+| * 88ae7f0 max reminders
+* |   8316f6a Merge branch 'weekend' into main
+|\ \  
+| * | 04f91f0 forgot the water
+| |/  
+| * 4dacdec weekend stuff
+* | 62d5e4e more eggs
+|/  
+* ec47398 Initial List
+* 21c0907 Update README.md
+* ad4f408 Initial commit

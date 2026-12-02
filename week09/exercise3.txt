@@ -1,0 +1,79 @@
+=== Step 3 ===
+* main
+  max_request
+  weekend
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/max_request
+  remotes/origin/weekend
+
+* 4ca7ada max additions
+| * 46e3b55 burger stuff
+|/  
+* 4849197 Extra stuff for weekend
+| * 52e6a68 fixed milk
+| * afaff94 A few more things
+|/  
+* b35d65a first items
+* d97b154 Update README.md
+* 024be46 Initial commit
+
+=== Step 4 ===
+Plan: Merge 'weekend' into 'main' first, then merge 'max_request' into 'main'.
+Prediction: Neither merge will happen automatically. All three branches diverged from a common ancestor and modified the same file (list.txt) on overlapping lines, which will cause merge conflicts that must be resolved manually.
+
+=== Step 5 ===
+*   b4cf9cf Merge branch 'max_request' into main and resolve conflicts
+|\  
+| * 4ca7ada max additions
+* |   a0f3704 Merge branch 'weekend' into main and resolve conflicts
+|\ \  
+| * | 46e3b55 burger stuff
+| |/  
+| * 4849197 Extra stuff for weekend
+* | 52e6a68 fixed milk
+* | afaff94 A few more things
+|/  
+* b35d65a first items
+* d97b154 Update README.md
+* 024be46 Initial commit
+
+=== Step 6 ===
+Predictions were correct: both merges produced merge conflicts in list.txt because all three branches modified the same file independently. Conflicts were resolved manually by consolidating Ground Beef (1 + 2 = 3 pounds), fixing typos, and standardizing all items into a consistent bulleted format.
+
+=== Step 7 ===
+- Eggs
+- Bread
+- Ground Beef (3 pounds)
+- Milk (1%)
+- Kleenex
+- Dog Waste Bags
+- Chips
+- Beer
+- Deck Chairs
+- Buns
+- 7-Up
+
+=== Step 8 ===
+* main
+  max_request
+  weekend
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/max_request
+  remotes/origin/weekend
+
+*   b4cf9cf Merge branch 'max_request' into main and resolve conflicts
+|\  
+| * 4ca7ada max additions
+* |   a0f3704 Merge branch 'weekend' into main and resolve conflicts
+|\ \  
+| * | 46e3b55 burger stuff
+| |/  
+| * 4849197 Extra stuff for weekend
+* | 52e6a68 fixed milk
+* | afaff94 A few more things
+|/  
+* b35d65a first items
+* d97b154 Update README.md
+* 024be46 Initial commit
