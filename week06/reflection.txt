@@ -1,0 +1,7 @@
+Lab 6.1 Reflection: Using & to Create Side Effects
+
+Using the & operator to pass variable addresses as pointer parameters allows a C function to modify variables in the calling function directly. This is a very practical feature in C, especially because functions can only return a single value.
+
+One major advantage is that it lets a function effectively return multiple values (such as returning the sum while updating max and min in digits()) without needing to define a custom struct or use global variables. It is also memory-efficient when passing large data structures, since only a memory address is copied rather than the entire value.
+
+However, there are clear disadvantages. Because a function can silently alter variables outside its own local scope, code becomes harder to read, trace, and debug—you have to inspect the function implementation to be sure whether a pointer parameter is modified. It also introduces risks such as dereferencing a NULL or invalid pointer, which can crash the program. Overall, pointer side effects are powerful when used intentionally and documented clearly, but should be kept minimal to maintain clean, predictable code.

@@ -1,0 +1,7 @@
+Lab 5.1 Reflection: C vs. Java
+
+Compared to Java, one major advantage of C is its simplicity and direct control over the machine. C compiles straight to native machine code without needing a virtual machine or heavy object-oriented boilerplate, which makes small programs fast, lightweight, and easy to understand at a low level.
+
+On the other hand, C contains traps that Java prevents at compile time or runtime. A classic example is that C has no true Boolean type and treats assignments as expressions returning a value—so accidentally writing if (x = 3) instead of if (x == 3) compiles without error and silently introduces a bug. C also lacks automatic bounds checking and strict type safety in places like scanf, making it much easier to cause undefined behavior.
+
+Between the two, I currently prefer Java for larger projects because its strong type checking, built-in data structures, and clear error messages save a lot of debugging time. However, I appreciate C for systems-level tasks where performance and low-level control matter.

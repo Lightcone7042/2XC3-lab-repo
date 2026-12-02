@@ -1,0 +1,30 @@
+Lab 10.2 Reflection - The Preprocessor and Performance
+
+a. Parameterized Macro vs. Direct Boolean Expression
+We did not need to use parameterized macros here; replacing quickcheck and checkfactor directly with simple Boolean expressions (n < 2 and n % factor == 0) in primes3.c was the better choice. Because the preprocessor simply copies and pastes macro expansions before compilation, primes2.c and primes3.c produce essentially identical code for the compiler and yield nearly identical performance (in the gprof reports, both show isprime taking 100% of execution time across 400,001 calls, at 2.65s / 6.62 us per call for primes2 and 2.67s / 6.67 us per call for primes3). However, simple Boolean expressions are immediately readable without having to jump back to #define statements, and they avoid classic macro pitfalls such as operator precedence bugs (if parentheses are missed), lack of type checking, and unintended multiple evaluations of arguments with side effects (e.g., CHECKFACTOR(n++, factor)).
+
+b. When to Use Parameterized Macros vs. Equivalent Inline Code
+Using a parameterized macro to replace a function call can be a good idea when:
+1. The same non-trivial, performance-critical expression is repeated in many places across the codebase, so centralizing it in a macro improves maintainability and consistency (changing the logic in one place updates it everywhere).
+2. Generic, type-independent operations are needed (for example, a MAX(a, b) macro that works on int, float, or double without writing separate functions).
+
+On the other hand, it is better to just replace the function call with equivalent code directly when:
+1. The expression is very short, self-explanatory, and only used once or twice (like n < 2 or n % factor == 0).
+2. Type safety matters or arguments may contain side effects (such as increment operators or function calls), where a macro could silently introduce hard-to-find bugs.
+(In modern C, using the `inline` keyword or relying on compiler optimization flags like -O2 is also often safer than macros, since it preserves type checking while still eliminating call overhead.)
+
+c. Removing Function Calls vs. Improving the Algorithm
+Improving the algorithm in primes4.c produced a dramatically better performance improvement than removing function calls in primes2.c and primes3.c.
+
+The gprof reports clearly explain why:
+- In the original primes.c, checkfactor was called 1,711,580,852 times (accounting for 29.80% of sampled time, with isprime at 44.31% and quickcheck at 9.80%).
+- In primes2.c and primes3.c, removing the function calls eliminated the call-stack overhead of quickcheck and checkfactor, leaving only 400,001 calls to isprime. However, the loop inside isprime still had to execute the exact same 1.71 billion modulo operations (O(n) per number, O(n^2) overall), so total execution time remained on the same order of magnitude.
+- In primes4.c, keeping all the original function calls intact but stopping the loop at sqrt(n) reduced the time complexity per number from O(n) to O(sqrt(n)). As shown in primes4.txt, calls to checkfactor plummeted from 1,711,580,852 down to 7,167,463—a reduction by a factor of roughly 238.8x (a 99.58% decrease). The program ran so fast (0.0143 seconds without -pg) that gprof reported "no time accumulated" (0.00s across all functions) because it finished too quickly for the 0.01s CPU sampling interval to register meaningful samples.
+
+This confirms that reducing asymptotic time complexity and total work done has a far greater impact than micro-optimizing function call overhead.
+
+d. When Removing Function Calls Is Still a Good Idea
+Even though algorithmic improvements should always come first, removing function calls (via macros, manual inlining, or compiler inlining) can still be worthwhile in specific circumstances:
+1. Tight inner loops ("hot spots"): When a very small, simple function is called millions or billions of times inside the innermost loop of an already-optimal algorithm, the overhead of setting up stack frames, passing arguments, and jumping/returning can become a noticeable percentage of total runtime.
+2. Resource-constrained or real-time systems: In embedded systems, game engines, or high-frequency trading applications where every microsecond or stack byte counts, eliminating function call overhead in critical paths can help meet strict latency or memory budgets.
+3. When the compiler cannot inline automatically: For example, when compiling without optimization flags or across translation units where link-time optimization (LTO) is unavailable.

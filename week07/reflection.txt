@@ -1,0 +1,7 @@
+Lab 7.1 Reflection: Pointers vs. Indices
+
+One clear advantage of processing arrays with pointer arithmetic is flexibility when working with subarrays. For example, in Exercise 3 (count), passing p + 1 directly into find_pointer lets us treat the remainder of the array as a brand-new starting point without needing an extra start-index parameter. Returning a pointer also directly gives access to the element's memory location if we want to modify it in place.
+
+One major disadvantage of pointer arithmetic is reduced readability and a higher risk of subtle bugs. Keeping track of remaining array bounds (such as n - (p - a) - 1) is much more error-prone than simple integer indexing, and a small mistake can easily lead to out-of-bounds memory access or dereferencing a NULL pointer.
+
+Personally, I prefer using array indexing ([]) for most everyday code because it is much easier to read, reason about, and debug, especially when working with 2D arrays. I would only reach for pointer arithmetic when manipulating subarrays or when a function specifically needs to return a direct memory reference.
